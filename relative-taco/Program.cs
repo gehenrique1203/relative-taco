@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using System.IO;
+using System.Reflection;
 
 class Program
 {
@@ -31,7 +33,9 @@ class Program
         };
         */
 
-        List<Food> listaItens = getTacoTableCSV("Assets/taco.csv");
+        var exePath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        var csvFilePath = Path.Combine(exePath ?? string.Empty, "Assets/taco.csv");
+        List<Food> listaItens = getTacoTableCSV(csvFilePath);
 
         // Values to compare
         double Protein = 130;
@@ -45,8 +49,8 @@ class Program
         {
             Console.WriteLine("Items with the same proportion:");
             foreach (var item in found)
-                Console.WriteLine("Food selected: " + item.Name + " - Calories: " + item.Calories + 
-                " (Protein: " + item.Protein + ", Carbohydrate: " + item.Carbohydrate + ", Fat: " + item.Fat + ")" + (item.Protein > item.Carbohydrate ? "OKKKKKKKK" : "NOOOOOOOO"));
+                Console.WriteLine("Food selected: " + item.Name + " - Calories: " + item.Calories +
+                " (Protein: " + item.Protein + ", Carbohydrate: " + item.Carbohydrate + ", Fat: " + item.Fat + ")"/* + (item.Protein > item.Carbohydrate ? "OKKKKKKKK" : "NOOOOOOOO")*/);
         }
         else
             Console.WriteLine("No items found!");
@@ -55,14 +59,14 @@ class Program
     private static List<Food> getTacoTableCSV(string filePath)
     {
         List<Food> foods = new List<Food>();
-        
+
         using (var reader = new StreamReader(filePath, System.Text.Encoding.UTF8))
         {
             bool header = true;
             while (!reader.EndOfStream)
             {
                 var line = reader.ReadLine();
-                
+
                 // Ignoring empty lines
                 if (string.IsNullOrEmpty(line)) continue;
                 // Ignoring header
@@ -74,7 +78,7 @@ class Program
                 int roundedNumber = 0;
                 if (double.TryParse(values[1].ToString().Replace(",", "."), out double number))
                     roundedNumber = (int)Math.Ceiling(number);
-                
+
                 var food = new Food
                 {
                     Name = string.IsNullOrEmpty(values[0]) ? "" : values[0],
@@ -94,8 +98,8 @@ class Program
     static (double, double) Proportion(double value1, double value2, double value3)
     {
         // Do the math to get proportion between values
-        double proportion1 = value1 / value2;
-        double proportion2 = value2 / value3;
+        double proportion1 = (value2 != 0) ? value1 / value2 : (value1 == 0 ? 0 : double.PositiveInfinity);
+        double proportion2 = (value3 != 0) ? value2 / value3 : (value2 == 0 ? 0 : double.PositiveInfinity);
         return (proportion1, proportion2);
     }
 
@@ -103,17 +107,17 @@ class Program
     {
         var proportionRef = Proportion(desiredValue1, desiredValue2, desiredValue3);
         List<Food> matchItems = new List<Food>();
-        
+
         foreach (var food in foodItems)
         {
             var itemProporcao = Proportion(food.Protein, food.Carbohydrate, food.Fat);
-            
+
             double tolerance = 0.05; // 0.05 = 5%
 
-            if (itemProporcao.Item1 >= proportionRef.Item1 * (1 - tolerance)/* &&
+            if (itemProporcao.Item1 >= proportionRef.Item1 * (1 - tolerance) &&
                 itemProporcao.Item1 <= proportionRef.Item1 * (1 + tolerance) &&
                 itemProporcao.Item2 >= proportionRef.Item2 * (1 - tolerance) &&
-                itemProporcao.Item2 <= proportionRef.Item2 * (1 + tolerance)*/)
+                itemProporcao.Item2 <= proportionRef.Item2 * (1 + tolerance))
             {
                 matchItems.Add(food);
             }
