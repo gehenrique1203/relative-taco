@@ -1,0 +1,22 @@
+<div class="top-row pl-4 navbar navbar-dark">
+    <a class="navbar-brand" href="">Collexa</a>
+</div>
+
+<div class="nav-scrollable" >
+    <ul class="nav flex-column">
+        <li class="nav-item px-3">
+            <a href="" class="nav-link">
+                <span class="oi oi-home" aria-hidden="true"></span> Home
+            </a>
+        </li>
+        <AuthorizeView>
+            <Authorized>
+                <li class="nav-item px-3">
+                    <a href="/collections" class="nav-link">
+                        <span class="oi oi-list-rich" aria-hidden="true"></span> My Collections
+                    </a>
+                </li>
+            </Authorized>
+        </AuthorizeView>
+    </ul>
+</div>
