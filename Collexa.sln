@@ -1,0 +1,49 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collexa.Domain", "src\Core\Collexa.Domain\Collexa.Domain.csproj", "{ED463B72-46AF-4E58-811C-51B4019F3A1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collexa.Application", "src\Core\Collexa.Application\Collexa.Application.csproj", "{A3B8B4D1-24C6-4654-A785-50A31D8D27DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collexa.Infrastructure", "src\Infrastructure\Collexa.Infrastructure\Collexa.Infrastructure.csproj", "{C3E7C9E7-5E3A-4F1D-9A9C-7F6F255AE2C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collexa.API", "src\Presentation\Collexa.API\Collexa.API.csproj", "{B9A8F8A3-3E1F-4B9F-8B5C-2D0E4A6F7C8D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collexa.Web", "src\Presentation\Collexa.Web\Collexa.Web.csproj", "{F5B2A3E1-7B8C-4F9A-9D0E-3A5B7C9D1E3F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ED463B72-46AF-4E58-811C-51B4019F3A1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED463B72-46AF-4E58-811C-51B4019F3A1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED463B72-46AF-4E58-811C-51B4019F3A1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED463B72-46AF-4E58-811C-51B4019F3A1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3B8B4D1-24C6-4654-A785-50A31D8D27DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3B8B4D1-24C6-4654-A785-50A31D8D27DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3B8B4D1-24C6-4654-A785-50A31D8D27DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3B8B4D1-24C6-4654-A785-50A31D8D27DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3E7C9E7-5E3A-4F1D-9A9C-7F6F255AE2C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3E7C9E7-5E3A-4F1D-9A9C-7F6F255AE2C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3E7C9E7-5E3A-4F1D-9A9C-7F6F255AE2C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3E7C9E7-5E3A-4F1D-9A9C-7F6F255AE2C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B9A8F8A3-3E1F-4B9F-8B5C-2D0E4A6F7C8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9A8F8A3-3E1F-4B9F-8B5C-2D0E4A6F7C8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9A8F8A3-3E1F-4B9F-8B5C-2D0E4A6F7C8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9A8F8A3-3E1F-4B9F-8B5C-2D0E4A6F7C8D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5B2A3E1-7B8C-4F9A-9D0E-3A5B7C9D1E3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5B2A3E1-7B8C-4F9A-9D0E-3A5B7C9D1E3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5B2A3E1-7B8C-4F9A-9D0E-3A5B7C9D1E3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5B2A3E1-7B8C-4F9A-9D0E-3A5B7C9D1E3F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6B2A8B2A-3A9F-4D8C-8B2A-3B1B8A2B2A7B}
+	EndGlobalSection
+EndGlobal
