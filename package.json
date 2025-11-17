@@ -1,0 +1,15 @@
+{
+  "name": "collexa",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "web": "npm run dev --workspace=packages/web",
+    "mobile": "npm run start --workspace=packages/mobile",
+    "common": "npm run build --workspace=packages/common"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
