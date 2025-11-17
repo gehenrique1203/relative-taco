@@ -1,0 +1,6 @@
+@FocusPulse.TaskService.Presentation_HostAddress = http://localhost:5099
+
+GET {{FocusPulse.TaskService.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
