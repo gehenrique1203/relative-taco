@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # Task Service API
+  task-service:
+    build:
+      context: .
+      dockerfile: src/TaskService/Dockerfile
+    ports:
+      - "8081:8080" # Expose the service on port 8081 on the host
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Database=Host=postgres;Port=5432;Database=focustask_db;Username=user;Password=password
+    depends_on:
+      - postgres
+    networks:
+      - focuspulse-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=focustask_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - focuspulse-network
+
+volumes:
+  postgres_data:
+
+networks:
+  focuspulse-network:
+    driver: bridge
